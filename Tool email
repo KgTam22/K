@@ -1,0 +1,22 @@
+import requests
+
+# Cấu hình Mail Server của bạn
+SERVER_URL = "https://your-domain.com:8090/api/createEmail"
+ADMIN_API_KEY = "your_api_key_here"
+DOMAIN = "your-domain.com"
+SHARED_PASSWORD = "PasswordChung123@"  # Mật khẩu dùng chung
+
+# Danh sách tên email muốn tạo
+usernames = ["user1", "user2", "user3", "user4", "user5"]
+
+for user in usernames:
+    payload = {
+        "adminUser": "admin",
+        "adminPass": ADMIN_API_KEY,
+        "domain": DOMAIN,
+        "emailUsers": user,
+        "password": SHARED_PASSWORD,
+    }
+    # Gửi yêu cầu tạo email lên server
+    response = requests.post(SERVER_URL, json=payload)
+    print(f"Tạo {user}@{DOMAIN}: {response.json()}")
